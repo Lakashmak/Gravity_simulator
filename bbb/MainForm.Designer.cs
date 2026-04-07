@@ -64,6 +64,10 @@ namespace bbb
             this.label3 = new System.Windows.Forms.Label();
             this.textBox2 = new System.Windows.Forms.TextBox();
             this.button10 = new System.Windows.Forms.Button();
+            this.button11 = new System.Windows.Forms.Button();
+            this.button12 = new System.Windows.Forms.Button();
+            this.button13 = new System.Windows.Forms.Button();
+            this.button14 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -89,9 +93,10 @@ namespace bbb
             this.label1.ForeColor = System.Drawing.Color.Aqua;
             this.label1.Location = new System.Drawing.Point(0, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(196, 97);
+            this.label1.Size = new System.Drawing.Size(219, 123);
             this.label1.TabIndex = 1;
-            this.label1.Text = "x:\r\ny:\r\nzoom:\r\nparticles:\r\nmass:\r\nimpulseX:\r\nimpulseY:";
+            this.label1.Text = "x: sx\r\ny: sy\r\nмасштаб: sk\r\nвсего частиц: n2 \r\nвсего массы: m2\r\nвыделено: n\r\nмасса" +
+    ": m\r\nимпульс по x: vX\r\nимпульс по y: vY";
             this.label1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.label1_MouseDown);
             this.label1.MouseMove += new System.Windows.Forms.MouseEventHandler(this.label1_MouseMove);
             this.label1.MouseUp += new System.Windows.Forms.MouseEventHandler(this.label1_MouseUp);
@@ -126,9 +131,9 @@ namespace bbb
             // button3
             // 
             this.button3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.button3.Location = new System.Drawing.Point(510, 385);
+            this.button3.Location = new System.Drawing.Point(499, 356);
             this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(75, 23);
+            this.button3.Size = new System.Drawing.Size(86, 23);
             this.button3.TabIndex = 5;
             this.button3.Text = "удалить";
             this.button3.UseVisualStyleBackColor = true;
@@ -165,7 +170,7 @@ namespace bbb
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(90, 34);
             this.button6.TabIndex = 6;
-            this.button6.Text = "настройки отслеживания";
+            this.button6.Text = "настройки отображения";
             this.button6.UseVisualStyleBackColor = true;
             this.button6.Visible = false;
             this.button6.Click += new System.EventHandler(this.button6_Click);
@@ -263,11 +268,62 @@ namespace bbb
             this.button10.Visible = false;
             this.button10.Click += new System.EventHandler(this.button10_Click);
             // 
+            // button11
+            // 
+            this.button11.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button11.Location = new System.Drawing.Point(191, 305);
+            this.button11.Name = "button11";
+            this.button11.Size = new System.Drawing.Size(81, 37);
+            this.button11.TabIndex = 14;
+            this.button11.Text = "цвет:\r\nодинаковый";
+            this.button11.UseVisualStyleBackColor = true;
+            this.button11.Visible = false;
+            this.button11.Click += new System.EventHandler(this.button11_Click);
+            // 
+            // button12
+            // 
+            this.button12.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.button12.Location = new System.Drawing.Point(499, 385);
+            this.button12.Name = "button12";
+            this.button12.Size = new System.Drawing.Size(86, 23);
+            this.button12.TabIndex = 15;
+            this.button12.Text = "центрировать";
+            this.button12.UseVisualStyleBackColor = true;
+            this.button12.Click += new System.EventHandler(this.button12_Click);
+            // 
+            // button13
+            // 
+            this.button13.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button13.Location = new System.Drawing.Point(269, 371);
+            this.button13.Name = "button13";
+            this.button13.Size = new System.Drawing.Size(75, 37);
+            this.button13.TabIndex = 16;
+            this.button13.Text = "со скоростью";
+            this.button13.UseVisualStyleBackColor = true;
+            this.button13.Visible = false;
+            this.button13.Click += new System.EventHandler(this.button13_Click);
+            // 
+            // button14
+            // 
+            this.button14.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button14.Location = new System.Drawing.Point(191, 325);
+            this.button14.Name = "button14";
+            this.button14.Size = new System.Drawing.Size(81, 38);
+            this.button14.TabIndex = 17;
+            this.button14.Text = "скрыть выделения";
+            this.button14.UseVisualStyleBackColor = true;
+            this.button14.Visible = false;
+            this.button14.Click += new System.EventHandler(this.button14_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(597, 420);
+            this.Controls.Add(this.button14);
+            this.Controls.Add(this.button13);
+            this.Controls.Add(this.button12);
+            this.Controls.Add(this.button11);
             this.Controls.Add(this.button10);
             this.Controls.Add(this.textBox2);
             this.Controls.Add(this.label3);
@@ -306,5 +362,9 @@ namespace bbb
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox textBox2;
         private System.Windows.Forms.Button button10;
+        private System.Windows.Forms.Button button11;
+        private System.Windows.Forms.Button button12;
+        private System.Windows.Forms.Button button13;
+        private System.Windows.Forms.Button button14;
     }
 }
