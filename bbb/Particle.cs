@@ -16,14 +16,16 @@ namespace bbb
 	/// </summary>
 	public class Particle
 	{
-		public bool loc;
+		public bool tracking;
 		public double x;
 		public double y;
 		public int width;
 		public int height;
 		public double vX;
 		public double vY;
-		public Pen pen;
+		public double svX;
+		public double svY;
+		public Pen color;
 		public Particle(double x, double y, int width, int height, double vX, double vY, Pen pen)
 		{
 			this.x = x;
@@ -32,17 +34,21 @@ namespace bbb
 			this.height = height;
 			this.vX = vX;
 			this.vY = vY;
-			this.pen = new Pen(pen.Color);
-			loc = false;
+			this.color = new Pen(pen.Color);
+			tracking = false;
+			svX = vX;
+			svY = vY;
 		}
 		public void Draw(Graphics gr, double xc, double yc, double k, int wc, int hc)
 		{
-			gr.FillEllipse(pen.Brush, Convert.ToInt32((x-width/2-xc)/k+wc/2), Convert.ToInt32((y-height/2-yc)/k+hc/2), Convert.ToInt32(width/k+1.5), Convert.ToInt32(height/k+1.5));
+			gr.FillEllipse(color.Brush, Convert.ToInt32((x-width/2-xc)/k+wc/2), Convert.ToInt32((y-height/2-yc)/k+hc/2), Convert.ToInt32(width/k+1.5), Convert.ToInt32(height/k+1.5));
 		}
 		public void Move()
 		{
 			x += vX;
 			y += vY;
+			svX = vX;
+			svY = vY;
 		}
 	}
 }
