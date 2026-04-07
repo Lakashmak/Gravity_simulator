@@ -1,10 +1,13 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace bbb
 {
+
 	/// <summary>
 	/// Description of MainForm.
 	/// </summary>
@@ -30,6 +33,7 @@ namespace bbb
 		bool menu = false;         //открытость настроек
 		bool trackingMode = false; //режим отслеживания скоплений
 		bool addMode = false;      //режим добавления
+		bool ColorMode = true;    //цветовой режим
 
 		int button3X, button3Y; //кординаты кнопки "удалить"
 		public MainForm()
@@ -66,8 +70,24 @@ namespace bbb
 		{
 			foreach (Particle p1 in particles) foreach (Particle p2 in particles)
 			{
-				double R = Math.Pow((p1.x - p2.x)*(p1.x - p2.x) + (p1.y - p2.y)*(p1.y - p2.y), 0.5);
+				double R = Math.Sqrt((p1.x - p2.x)*(p1.x - p2.x) + (p1.y - p2.y)*(p1.y - p2.y));
 				double sl = (p1.width + p1.height + p2.width + p2.height)/4;
+				if (R != 0 && p1 != p2)// && R > l)
+					{
+					double а = (mul * Math.Pow(R,exp) * p2.mass) / (2048 * mul * Math.Pow(R,exp-2) * p2.mass + 1);
+					double ax = а * ((p2.x - p1.x) / R);
+					double ay = а * ((p2.y - p1.y) / R);
+					p1.vX += ax;
+					p1.vY += ay;
+				}
+				if (R != 0 && p1 != p2)// && R > sl)
+				{
+					double а = -16 * mul * Math.Pow(R,exp-1) * p2.mass / (2048 * mul * Math.Pow(R,exp-2) * p2.mass + 1);
+					double ax = а * ((p2.x - p1.x) / R);
+					double ay = а * ((p2.y - p1.y) / R);
+					p1.vX += ax;
+					p1.vY += ay;
+				}
 				/*
 				if(p1 != p2 && R < sl)
 				{
@@ -76,27 +96,20 @@ namespace bbb
 					p1.vX = ((sl - R)*svx + (R) * p1.svX)/sl;
 					p1.vY = ((sl - R)*svy + (R) * p1.svY)/sl;
 				}//*/
-				/*
-				if(p1 != p2 && R < sl && R != 0 && p1.vX != 0 && p2.vX != 0 && p1.vY != 0 && p2.vY != 0)
+				//*
+				if(R < 2 * sl && p1 != p2 && R < sl && R != 0 && p1.vX != 0 && p2.vX != 0 && p1.vY != 0 && p2.vY != 0)
 				{
-					double svx1 = p1.vX * (2 * R * R + 1 + p2.vX / p1.vX) / (2 * R * R + 2);
-					double svx2 = p2.vX * (2 * R * R + 1 + p1.vX / p2.vX) / (2 * R * R + 2);
-					double svy1 = p1.vY * (2 * R * R + 1 + p2.vY / p1.vY) / (2 * R * R + 2);
-					double svy2 = p2.vY * (2 * R * R + 1 + p1.vY / p2.vY) / (2 * R * R + 2);
-					p1.vX = svx1;
-					p1.vY = svy1;
-					p2.vX = svx2;
-					p2.vY = svy2;
+					double svx1 = p1.vX * (2 * R * R + 1 + p2.vX * p2.mass / p1.vX / p1.mass) / (2 * R * R + 2);
+					double svx2 = p2.vX * (2 * R * R + 1 + p1.vX * p1.mass / p2.vX / p2.mass) / (2 * R * R + 2);
+					double svy1 = p1.vY * (2 * R * R + 1 + p2.vY * p2.mass / p1.vY / p1.mass) / (2 * R * R + 2);
+					double svy2 = p2.vY * (2 * R * R + 1 + p1.vY * p1.mass / p2.vY / p2.mass) / (2 * R * R + 2);
+					p1.vX += (svx1 - p1.vX) / (2048 * mul * Math.Pow(R,exp-2) * p2.mass + 1) * 0.01;
+					p1.vY += (svy1 - p1.vY) / (2048 * mul * Math.Pow(R,exp-2) * p2.mass + 1) * 0.01;
+					p2.vX += (svx2 - p2.vX) / (2048 * mul * Math.Pow(R,exp-2) * p2.mass + 1) * 0.01;
+					p2.vY += (svy2 - p2.vY) / (2048 * mul * Math.Pow(R,exp-2) * p2.mass + 1) * 0.01;
 				}//*/
-				if (p1 != p2 && R > sl)
-				{
-					double а = mul * Math.Pow(R,exp);
-					double ax = а * ((p2.x - p1.x) / R);
-					double ay = а * ((p2.y - p1.y) / R);
-					p1.vX += ax;
-					p1.vY += ay;
-				}
-				
+
+
 			}
 			foreach (Particle p in particles) p.Move();
 		}
@@ -112,12 +125,13 @@ namespace bbb
 			foreach (Particle p in particles) n2++;
 			if(n == 0) label1.Text = "x: " + x +"\ny: " + y + "\nzoom: " + sk + "\nparticles: " + n2;
 			else label1.Text = "x: " + sx +"\ny: " + sy + "\nzoom: " + sk + "\nparticles: " + n2 + "\nmass: " + n + "\nimpulseX: " + vX + "\nimpulseY: " + vY;
-			label2.Text = "скорость времени: " + Math.Pow(mul, 0.5);
+			label2.Text = "скорость времени: " + Math.Sqrt(mul);
 		}
 		void Draw()
 		{
 			gr.Clear(Color.FromArgb(255,0,0,0));
-			foreach (Particle p in particles) p.Draw(gr,x,y,k,pictureBox1.Width,pictureBox1.Height);
+			if (ColorMode) Color_calculation();
+			foreach (Particle p in particles) p.Draw(gr,x,y,k,pictureBox1.Width,pictureBox1.Height,ColorMode);
 			foreach (Particle p in particles) if(p.tracking)
 			{
 				pen.Color = Color.FromArgb(0,0,255);
@@ -133,7 +147,7 @@ namespace bbb
 			{
 				//p.x = (Lx-pictureBox1.Width/2)*k+x;
 				//p.y = (Ly-pictureBox1.Height/2)*k+y;
-				p.Draw(gr,x,y,k,pictureBox1.Width,pictureBox1.Height);
+				p.Draw(gr,x,y,k,pictureBox1.Width,pictureBox1.Height,ColorMode);
 				n++;
 			}
 			double vX1 = 0, vY1 = 0, n2 = 0;
@@ -150,14 +164,14 @@ namespace bbb
 			}
 			if(n != 0) for(double i = 0, x1 = padd[0].x, y1 = padd[0].y, x2 = x1, y2 = y1, vX = Convert.ToDouble(Lx - dx)/25.0*k + vX1, vY = Convert.ToDouble(Ly - dy)/25.0*k + vY1; i < 256; i++)
 			{
-				double V = Math.Pow(vX*vX+vY*vY, 0.5);
+				double V = Math.Sqrt(vX*vX+vY*vY);
 				x2 = x1;
 				y2 = y1;
 				for(int i1 = 0; i1 < 10; i1++)
 				{
 					foreach (Particle p2 in particles)
 					{
-						double R = Math.Pow((x1 - p2.x)*(x1 - p2.x) + (y1 - p2.y)*(y1 - p2.y), 0.5);
+						double R = Math.Sqrt((x1 - p2.x)*(x1 - p2.x) + (y1 - p2.y)*(y1 - p2.y));
 						double sl = (padd[0].width + padd[0].height + p2.width + p2.height)/4;
 						if(padd[0] != p2 && R > sl)
 						{
@@ -193,12 +207,12 @@ namespace bbb
 				if (e.Delta > 0)
 				{
 					mul *= 1.35;
-					foreach (Particle p in particles) { p.vX *= Math.Pow(1.35, 0.5); p.vY *= Math.Pow(1.35, 0.5); }
+					foreach (Particle p in particles) { p.vX *= Math.Sqrt(1.35); p.vY *= Math.Sqrt(1.35); }
 				}
 				else
 				{
 					mul /= 1.35;
-					foreach (Particle p in particles) { p.vX /= Math.Pow(1.35, 0.5); p.vY /= Math.Pow(1.35, 0.5); }
+					foreach (Particle p in particles) { p.vX /= Math.Sqrt(1.35); p.vY /= Math.Sqrt(1.35); }
 				}
 			}
 			else if(menu && addMode)
@@ -231,7 +245,7 @@ namespace bbb
 				{
 					double xx = (Convert.ToDouble(e.Location.X - pictureBox1.Width / 2) * k + x),
 					yy = (Convert.ToDouble(e.Location.Y - pictureBox1.Height / 2) * k + y);
-					double R = Math.Pow((p.x - xx) * (p.x - xx) + (p.y - yy) * (p.y - yy), 0.5);
+					double R = Math.Sqrt((p.x - xx) * (p.x - xx) + (p.y - yy) * (p.y - yy));
 					double sl = (p.width + p.height) / 2;
 					if (R <= sl + 3 * k)
 					{
@@ -262,7 +276,7 @@ namespace bbb
 						vY /= n;
 					}
 					pen.Color = Color.FromArgb(rnd.Next(0, 256), rnd.Next(0, 256), rnd.Next(0, 256));
-					Particle cluster = new Particle((e.Location.X - pictureBox1.Width / 2) * k + x, (e.Location.Y - pictureBox1.Height / 2) * k + y, 30, 30, 0, 0, pen);
+					Particle cluster = new Particle((e.Location.X - pictureBox1.Width / 2) * k + x, (e.Location.Y - pictureBox1.Height / 2) * k + y, 30, 30, 1, 0, 0, pen);
 					cluster.vX = vX;
 					cluster.vY = vY;
 					clusters.Add(cluster);
@@ -319,7 +333,7 @@ namespace bbb
 					dx = e.Location.X;
 					dy = e.Location.Y;
 					pen.Color = Color.FromArgb(rnd.Next(0, 256), rnd.Next(0, 256), rnd.Next(0, 256));
-					if (!addMode) padd.Add(new Particle((Lx - pictureBox1.Width / 2) * k + x, (Ly - pictureBox1.Height / 2) * k + y, 10, 10, 0, 0, pen));
+					if (!addMode) padd.Add(new Particle((Lx - pictureBox1.Width / 2) * k + x, (Ly - pictureBox1.Height / 2) * k + y, 10, 10, 1, 0, 0, pen));
 					else
 					{
 						for (int i = Convert.ToInt32(textBox2.Text); i > 0; i--)
@@ -335,7 +349,7 @@ namespace bbb
 								py = rnd.Next(1000 * Convert.ToInt32(ly - r), 1000 * Convert.ToInt32(ly + r) + 1) / 1000;
 								R = Math.Pow((lx - px) * (lx - px) + (ly - py) * (ly - py), 0.5);
 							}
-							padd.Add(new Particle(px, py, 10, 10, 0, 0, pen));
+							padd.Add(new Particle(px, py, 10, 10, 1, 0, 0, pen));
 						}
 					}
 				}
@@ -405,7 +419,8 @@ namespace bbb
 				timer1.Start();
 			}
 		}
-		void Timer2Tick(object sender, EventArgs e)
+
+        void Timer2Tick(object sender, EventArgs e)
 		{
 			k = Math.Pow(sk * Math.Pow(k,9.0),0.1);
 			double locX = 0, locY = 0, locVX = 0, locVY = 0;
@@ -444,7 +459,7 @@ namespace bbb
 			//*
 			foreach (Particle c in clusters) foreach (Particle p in particles)
 			{
-				double R = Math.Pow((c.x - p.x) * (c.x - p.x) + (c.y - p.y) * (c.y - p.y), 0.5);
+				double R = Math.Sqrt((c.x - p.x) * (c.x - p.x) + (c.y - p.y) * (c.y - p.y));
 				double sl = (p.width + p.height) / 2;
 				//*
 				if(c != p && R != 0 && c.vX != 0 && p.vX != 0 && c.vY != 0 && p.vY != 0)
@@ -482,7 +497,7 @@ namespace bbb
 				{
 					foreach (Particle c2 in clusters)
 					{
-						double R = Math.Pow((c1.x - c2.x) * (c1.x - c2.x) + (c1.y - c2.y) * (c1.y - c2.y), 0.5);
+						double R = Math.Sqrt((c1.x - c2.x) * (c1.x - c2.x) + (c1.y - c2.y) * (c1.y - c2.y));
 						if (R <= 5 && c1 != c2)
 						{
 							c1.x = (c1.x + c2.x) / 2;
@@ -502,6 +517,65 @@ namespace bbb
 			Calculation();
 			if(Button2ClicEvent) Button2ClickF();
 		}
+		void Color_calculation()
+        {
+			double n = 1;
+			foreach (Particle p1 in particles)
+			{
+				double a = 0, b = 0;
+				foreach (Particle p2 in particles)
+				{
+					double v = Math.Sqrt((p1.vX - p2.vX) * (p1.vX - p2.vX) + (p1.vY - p2.vY) * (p1.vY - p2.vY));
+					double R = Math.Sqrt((p1.x - p2.x) * (p1.x - p2.x) + (p1.y - p2.y) * (p1.y - p2.y));
+					if(R != 0)
+					{
+						a += v / R;
+						b += 1 / R;
+					}
+				}
+				double V = 0;
+				if(b != 0) V = a / b / Math.Sqrt(mul);
+				if(V >= 0*n && V < 1*n)
+                {
+					int r1 = Convert.ToInt32(((V-(0*n))/n*255 + (1.0-(V-(0*n))/n)*127)/1.0);
+					int g1 = Convert.ToInt32(((V-(0*n))/n*  0 + (1.0-(V-(0*n))/n)*127)/1.0);
+					int b1 = Convert.ToInt32(((V-(0*n))/n*  0 + (1.0-(V-(0*n))/n)*127)/1.0);
+					p1.color2.Color = Color.FromArgb(r1, g1, b1);					   
+				}																	   
+				else{ if(V >= 1*n && V < 2*n)										   
+                {																	   
+					int r1 = Convert.ToInt32(((V-(1*n))/n*255 + (1.0-(V-(1*n))/n)*255)/1.0);
+					int g1 = Convert.ToInt32(((V-(1*n))/n*255 + (1.0-(V-(1*n))/n)*  0)/1.0);
+					int b1 = Convert.ToInt32(((V-(1*n))/n*  0 + (1.0-(V-(1*n))/n)*  0)/1.0);
+					p1.color2.Color = Color.FromArgb(r1, g1, b1);					   
+                }																	   
+				else{ if(V >= 2*n && V < 3*n)										   
+                {																	   
+					int r1 = Convert.ToInt32(((V-(2*n))/n*255 + (1.0-(V-(2*n))/n)*255)/1.0);
+					int g1 = Convert.ToInt32(((V-(2*n))/n*255 + (1.0-(V-(2*n))/n)*255)/1.0);
+					int b1 = Convert.ToInt32(((V-(2*n))/n*255 + (1.0-(V-(2*n))/n)*  0)/1.0);
+					p1.color2.Color = Color.FromArgb(r1, g1, b1);					   
+                }																	   
+				else{ if(V >= 3*n && V < 4*n)										   
+                {																	   
+					int r1 = Convert.ToInt32(((V-(3*n))/n*  0 + (1.0-(V-(3*n))/n)*255)/1.0);
+					int g1 = Convert.ToInt32(((V-(3*n))/n*255 + (1.0-(V-(3*n))/n)*255)/1.0);
+					int b1 = Convert.ToInt32(((V-(3*n))/n*255 + (1.0-(V-(3*n))/n)*255)/1.0);
+					p1.color2.Color = Color.FromArgb(r1, g1, b1);					   
+                }																	   
+				else{ if(V >= 4*n && V < 5*n)										   
+                {																	   
+					int r1 = Convert.ToInt32(((V-(4*n))/n*  0 + (1.0-(V-(4*n))/n)*  0)/1.0);
+					int g1 = Convert.ToInt32(((V-(4*n))/n*  0 + (1.0-(V-(4*n))/n)*255)/1.0);
+					int b1 = Convert.ToInt32(((V-(4*n))/n*255 + (1.0-(V-(4*n))/n)*255)/1.0);
+					p1.color2.Color = Color.FromArgb(r1, g1, b1);
+                }
+				else{ if(V >= 5*n)
+                {
+					p1.color2.Color = Color.FromArgb(0, 0, 255);
+                }}}}}}
+			}
+        }
 		void Button3Click(object sender, EventArgs e) //нажатие на кнопку "удалить"
 		{
 			Controls.Remove(this.button3);
@@ -543,6 +617,7 @@ namespace bbb
 				button9.Visible = false;
 				label3.Visible = false;
 				textBox2.Visible = false;
+				button10.Visible = false;
 			}
 		}
 
@@ -553,6 +628,7 @@ namespace bbb
 			button9.Visible = false;
 			label3.Visible = false;
 			textBox2.Visible = false;
+			button10.Visible = false;
 		}
 
 		private void button5_Click(object sender, EventArgs e) //нажатие на кнопку "настройки добавления"
@@ -567,11 +643,13 @@ namespace bbb
 			label2.Visible = false;
 			textBox1.Visible = false;
 			button8.Visible = false;
+			button10.Visible = false;
 		}
 
 		private void button6_Click(object sender, EventArgs e) //нажатие на кнопку "настройки отслеживания"
 		{
 			button8.Visible = true;
+			button10.Visible = true;
 			label2.Visible = false;
 			textBox1.Visible = false;
 			button9.Visible = false;
@@ -599,7 +677,7 @@ namespace bbb
 				button8.Text = "режим отслеживания: скопления";
 				foreach (Particle p in particles) if (p.tracking)
 					{
-						clusters.Add(new Particle(p.x, p.y, 30, 30, p.vX, p.vY, new Pen(Color.FromArgb(0,0,0))));
+						clusters.Add(new Particle(p.x, p.y, 30, 30, 1, p.vX, p.vY, new Pen(Color.FromArgb(0,0,0))));
 					}
 				foreach (Particle p in particles) p.tracking = false;
 			}
@@ -622,6 +700,13 @@ namespace bbb
 				textBox2.Visible = false;
 				button9.Text = "добавить частицу";
 			}
+		}
+
+		private void button10_Click(object sender, EventArgs e) //нажатие на кнопку "цветовой режим"
+		{
+			ColorMode = !ColorMode;
+			if (ColorMode) button10.Text = "цветовой режим температура";
+			else button10.Text = "цветовой режим цвет";
 		}
 	}
 }

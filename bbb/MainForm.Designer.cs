@@ -63,6 +63,7 @@ namespace bbb
             this.button9 = new System.Windows.Forms.Button();
             this.label3 = new System.Windows.Forms.Label();
             this.textBox2 = new System.Windows.Forms.TextBox();
+            this.button10 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -76,7 +77,7 @@ namespace bbb
             this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBox1.Location = new System.Drawing.Point(0, 0);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(483, 412);
+            this.pictureBox1.Size = new System.Drawing.Size(597, 420);
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             this.pictureBox1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.PictureBox1MouseDown);
@@ -98,7 +99,7 @@ namespace bbb
             // button2
             // 
             this.button2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.button2.Location = new System.Drawing.Point(14, 348);
+            this.button2.Location = new System.Drawing.Point(14, 356);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(75, 23);
             this.button2.TabIndex = 3;
@@ -109,7 +110,7 @@ namespace bbb
             // button1
             // 
             this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.button1.Location = new System.Drawing.Point(14, 377);
+            this.button1.Location = new System.Drawing.Point(14, 385);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 4;
@@ -125,7 +126,7 @@ namespace bbb
             // button3
             // 
             this.button3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.button3.Location = new System.Drawing.Point(396, 377);
+            this.button3.Location = new System.Drawing.Point(510, 385);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(75, 23);
             this.button3.TabIndex = 5;
@@ -136,7 +137,7 @@ namespace bbb
             // button4
             // 
             this.button4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.button4.Location = new System.Drawing.Point(95, 257);
+            this.button4.Location = new System.Drawing.Point(95, 265);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(90, 34);
             this.button4.TabIndex = 6;
@@ -148,7 +149,7 @@ namespace bbb
             // button5
             // 
             this.button5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.button5.Location = new System.Drawing.Point(95, 297);
+            this.button5.Location = new System.Drawing.Point(95, 305);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(90, 34);
             this.button5.TabIndex = 6;
@@ -160,7 +161,7 @@ namespace bbb
             // button6
             // 
             this.button6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.button6.Location = new System.Drawing.Point(95, 337);
+            this.button6.Location = new System.Drawing.Point(95, 345);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(90, 34);
             this.button6.TabIndex = 6;
@@ -172,7 +173,7 @@ namespace bbb
             // button7
             // 
             this.button7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.button7.Location = new System.Drawing.Point(95, 377);
+            this.button7.Location = new System.Drawing.Point(95, 385);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(90, 23);
             this.button7.TabIndex = 7;
@@ -184,7 +185,7 @@ namespace bbb
             // 
             this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.label2.ForeColor = System.Drawing.Color.Aqua;
-            this.label2.Location = new System.Drawing.Point(191, 377);
+            this.label2.Location = new System.Drawing.Point(191, 385);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(224, 23);
             this.label2.TabIndex = 8;
@@ -196,7 +197,7 @@ namespace bbb
             // textBox1
             // 
             this.textBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.textBox1.Location = new System.Drawing.Point(292, 377);
+            this.textBox1.Location = new System.Drawing.Point(292, 385);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(123, 23);
@@ -206,7 +207,7 @@ namespace bbb
             // button8
             // 
             this.button8.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.button8.Location = new System.Drawing.Point(191, 361);
+            this.button8.Location = new System.Drawing.Point(191, 369);
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(134, 39);
             this.button8.TabIndex = 9;
@@ -218,7 +219,7 @@ namespace bbb
             // button9
             // 
             this.button9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.button9.Location = new System.Drawing.Point(191, 363);
+            this.button9.Location = new System.Drawing.Point(191, 371);
             this.button9.Name = "button9";
             this.button9.Size = new System.Drawing.Size(75, 37);
             this.button9.TabIndex = 10;
@@ -231,7 +232,7 @@ namespace bbb
             // 
             this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.label3.ForeColor = System.Drawing.Color.Aqua;
-            this.label3.Location = new System.Drawing.Point(191, 335);
+            this.label3.Location = new System.Drawing.Point(191, 343);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(107, 23);
             this.label3.TabIndex = 11;
@@ -242,7 +243,7 @@ namespace bbb
             // textBox2
             // 
             this.textBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.textBox2.Location = new System.Drawing.Point(292, 338);
+            this.textBox2.Location = new System.Drawing.Point(292, 346);
             this.textBox2.Multiline = true;
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(52, 20);
@@ -250,11 +251,24 @@ namespace bbb
             this.textBox2.Text = "1";
             this.textBox2.Visible = false;
             // 
+            // button10
+            // 
+            this.button10.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button10.Location = new System.Drawing.Point(331, 369);
+            this.button10.Name = "button10";
+            this.button10.Size = new System.Drawing.Size(103, 39);
+            this.button10.TabIndex = 13;
+            this.button10.Text = "цветовой режим\r\nтемпература";
+            this.button10.UseVisualStyleBackColor = true;
+            this.button10.Visible = false;
+            this.button10.Click += new System.EventHandler(this.button10_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(483, 412);
+            this.ClientSize = new System.Drawing.Size(597, 420);
+            this.Controls.Add(this.button10);
             this.Controls.Add(this.textBox2);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.button9);
@@ -291,5 +305,6 @@ namespace bbb
         private System.Windows.Forms.Button button9;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.Button button10;
     }
 }
